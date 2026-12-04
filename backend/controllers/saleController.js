@@ -146,7 +146,7 @@ const searchClient = async (req, res) => {
         { apellido: { $regex: q, $options: 'i' } },
         { email: { $regex: q, $options: 'i' } }
       ]
-    }).limit(10).select('nombre apellido email _id');
+    }).limit(200).select('nombre apellido email _id');
 
     res.json(clients);
   } catch (error) {

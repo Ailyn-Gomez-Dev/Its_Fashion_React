@@ -8,10 +8,11 @@ import {
   Check, 
   ShieldCheck, 
   Menu, 
-  X,
-  ChevronLeft,
-  ChevronRight
+  X, 
+  ChevronLeft, 
+  ChevronRight 
 } from 'lucide-react';
+import AIChatModal from '../components/AIChatModal';
 
 const Welcome = () => {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -303,6 +304,9 @@ const Welcome = () => {
           </div>
         </div>
       </footer>
+
+      {/* Asistente Virtual e Inteligencia Artificial */}
+      <AIChatModal />
     </div>
   );
 };

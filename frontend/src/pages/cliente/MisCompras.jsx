@@ -39,17 +39,18 @@ const MisCompras = () => {
         API.get('/sales'),
         API.get('/returns')
       ]);
+      const currentUserId = user?._id || user?.id;
       // Filtrar las compras que pertenecen al cliente logueado
       const clientSales = salesRes.data.filter(s => 
-        s.cliente === user?.id || 
-        s.cliente?._id === user?.id
+        s.cliente === currentUserId || 
+        s.cliente?._id === currentUserId
       );
       // Filtrar las devoluciones del cliente logueado
       const clientReturns = returnsRes.data.filter(r =>
-        r.usuario === user?.id ||
-        r.usuario?._id === user?.id ||
-        r.venta?.cliente === user?.id ||
-        r.venta?.cliente?._id === user?.id
+        r.usuario === currentUserId ||
+        r.usuario?._id === currentUserId ||
+        r.venta?.cliente === currentUserId ||
+        r.venta?.cliente?._id === currentUserId
       );
       setSales(clientSales);
       setReturnsList(clientReturns);

@@ -52,17 +52,17 @@ const Ventas = () => {
 
   const loadData = async () => {
     try {
-      const [salesRes, prodRes, usersRes, activeCajaRes] = await Promise.all([
+      const [salesRes, prodRes, clientsRes, activeCajaRes] = await Promise.all([
         API.get('/sales'),
         API.get('/products'),
-        API.get('/auth/users').catch(() => ({ data: [] })), // Puede fallar si no es admin, fallback vacío
+        API.get('/sales/buscar-cliente'),
         API.get('/cash-registers/active')
       ]);
 
       setSales(salesRes.data);
       setProducts(prodRes.data.filter(p => p.estado === 'Activo' && p.stock > 0));
-      if (usersRes.data) {
-        setClients(usersRes.data.filter(u => u.rol === 'Cliente'));
+      if (Array.isArray(clientsRes.data)) {
+        setClients(clientsRes.data);
       }
       if (activeCajaRes.data.ok) {
         setActiveCaja(activeCajaRes.data.active);

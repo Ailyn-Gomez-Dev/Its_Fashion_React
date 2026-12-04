@@ -552,7 +552,7 @@ const exportPdf = async (req, res) => {
               <td>#${(r.venta?._id || r.venta || '').toString().substring(18)}</td>
               <td>${r.cliente ? `${r.cliente.nombre} ${r.cliente.apellido}` : 'Venta General'}</td>
               <td><em>"${r.motivo}"</em></td>
-              <td style="font-weight: bold; color: #dc2626;">-${formatMoney(r.monto_devuelto)}</td>
+              <td style="font-weight: bold; color: #dc2626;">-${formatMoney(r.total_devolucion || r.monto_devuelto || 0)}</td>
             </tr>
           `).join('')}
         </tbody>
@@ -774,7 +774,7 @@ const exportExcel = async (req, res) => {
               <td class="td-data">#${(r.venta?._id || r.venta || '').toString().substring(18)}</td>
               <td class="td-data">${r.cliente ? `${r.cliente.nombre} ${r.cliente.apellido}` : 'Venta General'}</td>
               <td class="td-data"><em>"${r.motivo}"</em></td>
-              <td class="td-data" style="font-weight:bold; color:#dc2626;">-${formatMoney(r.monto_devuelto)}</td>
+              <td class="td-data" style="font-weight:bold; color:#dc2626;">-${formatMoney(r.total_devolucion || r.monto_devuelto || 0)}</td>
             </tr>
           `).join('')}
         </tbody>

@@ -24,12 +24,15 @@ const MisDevoluciones = () => {
   const loadData = useCallback(async () => {
     try {
       const res = await API.get('/returns');
+      const currentUserId = user?._id || user?.id;
       // Filtrar por cliente
       const clientReturns = res.data.filter(r => 
-        r.cliente === user?.id || 
-        r.cliente?._id === user?.id || 
-        r.venta?.cliente === user?.id || 
-        r.venta?.cliente?._id === user?.id
+        r.usuario === currentUserId ||
+        r.usuario?._id === currentUserId ||
+        r.cliente === currentUserId || 
+        r.cliente?._id === currentUserId || 
+        r.venta?.cliente === currentUserId || 
+        r.venta?.cliente?._id === currentUserId
       );
       setReturnsList(clientReturns);
     } catch (error) {

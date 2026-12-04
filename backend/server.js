@@ -25,6 +25,7 @@ app.use('/api/purchases', require('./routes/purchaseRoutes'));
 app.use('/api/returns', require('./routes/returnRoutes'));
 app.use('/api/cash-registers', require('./routes/cashRegisterRoutes'));
 app.use('/api/reports', require('./routes/reportRoutes'));
+app.use('/api/ai', require('./routes/aiRoutes'));
 
 // Ruta base de prueba
 app.get('/', (req, res) => {
